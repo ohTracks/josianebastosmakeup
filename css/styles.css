@@ -112,6 +112,9 @@ main h2 {
   font-family: "playfair-display", serif;
   font-weight: 700;
   font-style: italic;
+
+  display: flex;
+  justify-content: center;
 }
 
 /* Responsividade em aparelhos menores*/
