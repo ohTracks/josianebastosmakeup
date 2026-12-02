@@ -73,6 +73,7 @@ p {
 
 /* My CSS */
 
+/* Header and navigation*/
 header {
   display: flex;
   align-items: center;
@@ -104,23 +105,31 @@ header {
   width: 24px;
 }
 
+/* Body, main and articles */
+
+main h2 {
+  padding: 20px;
+  font-family: "playfair-display", serif;
+  font-weight: 700;
+  font-style: italic;
+}
 
 /* Responsividade em aparelhos menores*/
 
 .galeria {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 @media (min-width: 600px) {
-    .galeria {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 1024px) {
-    .galeria {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .galeria {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
