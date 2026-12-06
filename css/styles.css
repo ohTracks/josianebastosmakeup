@@ -80,7 +80,7 @@ header {
   justify-content: space-between;
 
   padding: 15px 5%;
-  background-color: #faf7f2;
+  background-color: #bd958e;
 
   font-family: "cormorant-garamond", serif;
   font-weight: 400;
@@ -88,7 +88,7 @@ header {
 }
 
 .siteLogo img {
-  width: 45px;
+  width: 90px;
 }
 
 .siteName h1 {
@@ -109,7 +109,10 @@ header {
 
 main h2 {
   padding: 20px;
-  font-family: "playfair-display", serif;
+  font-family: "ibm-plex-serif", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+
   font-weight: 700;
   font-style: italic;
 
