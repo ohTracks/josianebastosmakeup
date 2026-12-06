@@ -118,6 +118,47 @@ main h2 {
 
   display: flex;
   justify-content: center;
+} 
+
+.intro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carrossel {
+  max-width: 600px;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  transform: translateX(-200%);
+}
+
+button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: none;
+
+}
+
+.left {
+  left: 10px;
+}
+
+.right {
+  right: 10px;
+}
+
+.slides img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
 }
 
 /* Responsividade em aparelhos menores*/
