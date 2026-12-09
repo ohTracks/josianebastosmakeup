@@ -1,14 +1,8 @@
-/* =========================
-   CSS RESET
-========================= */
-
+/* ========== Reset ========== */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-* {
   margin: 0;
   padding: 0;
 }
@@ -17,30 +11,9 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  min-height: 100vh;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-img,
-picture,
-video,
-canvas,
-svg {
+img {
   display: block;
   max-width: 100%;
-}
-
-input,
-button,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
 }
 
 a {
@@ -48,89 +21,233 @@ a {
   text-decoration: none;
 }
 
-ul,
-ol {
-  list-style: none;
+/* ========== Variáveis (cores da logo) ========== */
+:root {
+  --fundo: #faf7f2;
+  --texto: #14110e;
+  --ouro-claro: #dcbc93;
+  --ouro: #a8895f;
+  --ouro-escuro: #7a5c3a;
+
+  --fonte: "cormorant-garamond", serif;
+  --linha: linear-gradient(90deg, var(--ouro-escuro), var(--ouro-claro), var(--ouro-escuro));
+}
+
+/* ========== Base ========== */
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 1.2rem;
+  line-height: 1.6;
 }
 
 h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  overflow-wrap: break-word;
+h2 {
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.15;
 }
 
-p {
-  overflow-wrap: break-word;
+/* Primeiro nome em dourado, como na logo */
+h1 span {
+  color: var(--ouro-escuro);
 }
 
-#root,
-#__next {
-  isolation: isolate;
+section {
+  scroll-margin-top: 100px; /* o topo fixo não cobre o título */
 }
 
-/* My CSS */
+/* ========== Topo ========== */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
 
-/* Header and navigation*/
-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 
-  padding: 15px 5%;
-  background-color: #bd958e;
-
-  font-family: "cormorant-garamond", serif;
-  font-weight: 400;
-  font-style: normal;
+  padding: 8px 5%;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--ouro-claro);
 }
 
-.siteLogo img {
-  width: 90px;
+.marca {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0; /* não deixa o flex espremer a logo */
+  overflow: hidden; /* esconde o que passar da caixa */
 }
 
-.siteName h1 {
-  font-size: 1.4rem;
+.marca img {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.25); /* amplia 25% e corta a margem vazia */
+}
+
+.menu {
+  display: none;
+  gap: 32px;
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.menu a:hover {
+  color: var(--ouro-escuro);
 }
 
 .socialLinks {
   display: flex;
-  align-items: center;
-  gap: 15px;
+  gap: 16px;
 }
 
 .socialLinks img {
   width: 24px;
+  height: 24px;
 }
 
-/* Body, main and articles */
-
-main h2 {
-  padding: 20px;
-  font-family: "ibm-plex-serif", sans-serif;
-  font-weight: 200;
-  font-style: italic;
-
-  font-weight: 700;
-  font-style: italic;
-
-  display: flex;
-  justify-content: center;
+/* ========== Banner ========== */
+.banner {
+  display: grid;
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 5% 64px;
+  text-align: center;
 }
 
-/* Responsividade em aparelhos menores*/
+.banner-foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  background: #eee6da; /* aparece enquanto não há foto */
+}
 
+.banner-texto {
+  align-self: center;
+}
+
+.sobrelinha {
+  font-size: 0.9rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+}
+
+.banner h1 {
+  margin: 8px 0;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+
+.destaque {
+  color: var(--ouro-escuro);
+  font-size: 1.6rem;
+  font-style: italic;
+}
+
+.botao {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 32px;
+  border: 1px solid var(--ouro-escuro);
+
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.botao:hover,
+.botao:focus-visible {
+  background: var(--ouro-escuro);
+  color: var(--fundo);
+}
+
+/* ========== Seções ========== */
+.secao {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 5%;
+}
+
+.secao h2 {
+  margin-bottom: 32px;
+  font-size: 1.7rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+/* Fio dourado abaixo dos títulos */
+.secao h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: var(--linha);
+}
+
+article + article {
+  margin-top: 72px;
+}
+
+/* ========== Galeria ========== */
 .galeria {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
 }
 
+.galeria img,
+.sobre > img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #eee6da;
+}
+
+/* ========== Sobre ========== */
+.sobre {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  text-align: center;
+}
+
+/* ========== Rodapé ========== */
+.rodape {
+  padding: 64px 5% 32px;
+  border-top: 1px solid var(--ouro-claro);
+  text-align: center;
+}
+
+.rodape small {
+  display: block;
+  margin-top: 48px;
+}
+
+/* ========== Telas maiores ========== */
 @media (min-width: 600px) {
+  .menu {
+    display: flex;
+  }
+
   .galeria {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 800px) {
+  .banner {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 48px;
+  }
+
+  .sobre {
+    grid-template-columns: 2fr 3fr;
   }
 }
 
